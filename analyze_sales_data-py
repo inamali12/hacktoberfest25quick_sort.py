@@ -1,0 +1,35 @@
+import pandas as pd
+
+def analyze_sales_data(file_path):
+    # Load data from CSV
+    df = pd.read_csv(file_path)
+
+    # Basic info about the data
+    print("Data Summary:")
+    print(df.info())
+    print("\nFirst 5 rows:")
+    print(df.head())
+
+    # Total sales and total quantity sold
+    total_sales = df['Sales'].sum()
+    total_quantity = df['Quantity'].sum()
+    print(f"\nTotal Sales: ${total_sales}")
+    print(f"Total Quantity Sold: {total_quantity}")
+
+    # Sales by product
+    sales_by_product = df.groupby('Product')['Sales'].sum()
+    print("\nSales by Product:")
+    print(sales_by_product)
+
+    # Average sales per day
+    average_sales_per_day = df.groupby('Date')['Sales'].sum().mean()
+    print(f"\nAverage Sales Per Day: ${average_sales_per_day:.2f}")
+
+    # Find the day with highest sales
+    daily_sales = df.groupby('Date')['Sales'].sum()
+    max_sales_date = daily_sales.idxmax()
+    max_sales_amount = daily_sales.max()
+    print(f"\nHighest Sales Day: {max_sales_date} with sales of ${max_sales_amount}")
+
+if __name__ == "__main__":
+    analyze_sales_data("sales_data.csv")
